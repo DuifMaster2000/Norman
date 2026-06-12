@@ -1,0 +1,121 @@
+/* ============================================================
+   EMBERFALL — UI styling
+   Palette: forged iron + ember. The world is rendered on canvas;
+   the HUD reads like riveted field equipment laid over the view.
+   ============================================================ */
+:root{
+  --iron-9:#0d1117; --iron-8:#161d26; --iron-7:#1f2833; --iron-6:#2b3947;
+  --bone:#e8e2d4; --bone-dim:#9aa3ad;
+  --ember:#ff9d3c; --ember-deep:#d96a1e;
+  --ally:#3aa0ff; --foe:#ff5a4e;
+  --ok:#7fd66f; --bad:#ff6b6b;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html,body{height:100%; overflow:hidden; background:var(--iron-9);
+  font-family:'Segoe UI', system-ui, -apple-system, sans-serif; color:var(--bone);
+  user-select:none; -webkit-user-select:none;}
+canvas#game{position:fixed; inset:0; display:block; cursor:crosshair;}
+
+/* ---------- top bar ---------- */
+#topbar{
+  position:fixed; top:0; left:0; right:0; height:44px; z-index:10;
+  display:flex; align-items:center; gap:14px; padding:0 14px;
+  background:linear-gradient(180deg, rgba(13,17,23,.96), rgba(13,17,23,.78));
+  border-bottom:1px solid rgba(255,157,60,.25);
+  box-shadow:0 2px 14px rgba(0,0,0,.5);
+  font-size:14px;
+}
+.brand{font-weight:800; letter-spacing:.28em; color:var(--ember); font-size:13px;
+  text-shadow:0 0 12px rgba(255,157,60,.4);}
+.res{display:flex; align-items:center; gap:6px; font-variant-numeric:tabular-nums;
+  background:rgba(255,255,255,.04); padding:3px 10px; border-radius:4px;
+  border:1px solid rgba(255,255,255,.06);}
+.spacer{flex:1;}
+.threat{letter-spacing:.12em; font-size:11px; color:var(--bone-dim);}
+.threat-val{color:var(--foe); font-size:13px; letter-spacing:2px;}
+.ico{width:13px; height:13px; border-radius:3px; display:inline-block;}
+.ico.food{background:radial-gradient(circle at 35% 35%, #ffd76e, #c98a1e);}
+.ico.wood{background:linear-gradient(135deg,#a06a36,#5e3c1c);}
+.ico.stone{background:linear-gradient(135deg,#aeb6bd,#5d666e);}
+.ico.mineral{background:linear-gradient(135deg,#7ee6ff,#3a6ed9); box-shadow:0 0 6px rgba(110,200,255,.7);}
+.ico.pop{background:radial-gradient(circle at 35% 30%, #ffe9c9, #b0793f); border-radius:50%;}
+#topbar button{
+  background:var(--iron-7); color:var(--bone); border:1px solid rgba(255,255,255,.12);
+  width:30px; height:28px; border-radius:4px; cursor:pointer; font-size:13px;}
+#topbar button:hover{border-color:var(--ember); color:var(--ember);}
+
+/* ---------- bottom bar ---------- */
+#bottombar{
+  position:fixed; left:0; right:0; bottom:0; z-index:10;
+  display:flex; gap:10px; padding:10px 12px; align-items:stretch;
+  background:linear-gradient(0deg, rgba(13,17,23,.97), rgba(13,17,23,.72));
+  border-top:1px solid rgba(255,157,60,.25);
+}
+.panel{background:rgba(22,29,38,.85); border:1px solid rgba(255,255,255,.08);
+  border-radius:6px; padding:8px 10px;}
+#sel-panel{width:230px; flex:none;}
+#sel-title{font-weight:700; font-size:13px; color:var(--ember); margin-bottom:4px;
+  letter-spacing:.04em;}
+#sel-info{font-size:11.5px; color:var(--bone-dim); line-height:1.45; white-space:pre-line;}
+
+#cmd-panel{flex:1; display:flex; flex-wrap:wrap; gap:6px; align-items:center;}
+.grp-label{flex-basis:100%; font-size:9.5px; letter-spacing:.3em; color:var(--bone-dim);
+  margin:1px 0 -1px 2px;}
+#cmd-panel .grp-label:first-child{margin-top:0;}
+button.cmd{
+  background:linear-gradient(180deg, var(--iron-6), var(--iron-7));
+  color:var(--bone); border:1px solid rgba(255,255,255,.14); border-radius:5px;
+  padding:5px 11px; font-size:12.5px; cursor:pointer; transition:all .12s;
+  font-family:inherit;}
+button.cmd:hover:not(:disabled){border-color:var(--ember);
+  box-shadow:0 0 10px rgba(255,157,60,.25); transform:translateY(-1px);}
+button.cmd:disabled{opacity:.35; cursor:not-allowed;}
+button.cmd.active{border-color:var(--ember); background:linear-gradient(180deg,#4a3a22,#33271a);
+  color:var(--ember);}
+button.cmd span{color:var(--ember); font-weight:700;}
+
+#map-panel{flex:none; padding:6px;}
+#minimap{display:block; border-radius:4px; cursor:pointer;
+  border:1px solid rgba(255,255,255,.12); background:#0a0e13;}
+
+/* ---------- event log ---------- */
+#log{position:fixed; left:14px; bottom:130px; z-index:9; pointer-events:none;
+  display:flex; flex-direction:column-reverse; gap:4px; max-width:46ch;}
+#log .msg{
+  background:rgba(13,17,23,.82); border-left:3px solid var(--ember);
+  padding:4px 10px; font-size:12px; border-radius:0 4px 4px 0;
+  animation:logfade 6s forwards;}
+#log .msg.warn{border-left-color:var(--foe); color:#ffc9c5;}
+#log .msg.good{border-left-color:var(--ok);}
+@keyframes logfade{0%{opacity:0; transform:translateX(-8px);}
+  6%{opacity:1; transform:none;} 80%{opacity:1;} 100%{opacity:0;}}
+
+/* ---------- overlays ---------- */
+.overlay{position:fixed; inset:0; z-index:50; display:flex; align-items:center;
+  justify-content:center; background:rgba(8,10,14,.78); backdrop-filter:blur(3px);}
+.overlay.hidden{display:none;}
+.card{width:min(560px, 92vw); background:linear-gradient(170deg,#1c2530,#11161d);
+  border:1px solid rgba(255,157,60,.35); border-radius:10px; padding:30px 34px;
+  box-shadow:0 18px 60px rgba(0,0,0,.7), 0 0 40px rgba(255,157,60,.08) inset;}
+.card h1{font-size:30px; letter-spacing:.2em; color:var(--ember);
+  text-shadow:0 0 18px rgba(255,157,60,.45); margin-bottom:10px;}
+.card h1 small{font-size:13px; letter-spacing:.1em; color:var(--bone-dim);}
+.card .goal{font-size:14.5px; margin-bottom:14px; color:var(--bone);}
+.card ul{list-style:none; margin-bottom:14px;}
+.card li{font-size:13px; padding:3px 0; color:var(--bone-dim);}
+.card li b{color:var(--bone); display:inline-block; width:84px;}
+.card .hint{font-size:12.5px; color:var(--bone-dim); font-style:italic;
+  border-top:1px solid rgba(255,255,255,.08); padding-top:12px; line-height:1.5;}
+.card button{
+  margin-top:18px; width:100%; padding:11px; font-size:15px; letter-spacing:.15em;
+  background:linear-gradient(180deg, var(--ember), var(--ember-deep));
+  color:#1a0e02; font-weight:800; border:none; border-radius:6px; cursor:pointer;
+  font-family:inherit;}
+.card button:hover{filter:brightness(1.12);}
+#end-title.win{color:var(--ok); text-shadow:0 0 18px rgba(127,214,111,.5);}
+#end-title.lose{color:var(--foe); text-shadow:0 0 18px rgba(255,90,78,.5);}
+
+@media (max-width:900px){
+  #sel-panel{display:none;}
+  .res{padding:3px 6px; font-size:12px;}
+}
